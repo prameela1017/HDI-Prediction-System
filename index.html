@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HDI Prediction System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🌍 Human Development Index Prediction</h1>
+
+    <p class="subtitle">
+        Predict the Human Development Group using Machine Learning
+    </p>
+
+    <form action="/predict" method="POST">
+
+        <label>Life Expectancy at Birth</label>
+        <input type="number" step="any" name="life" placeholder="Example: 78.5" required>
+
+        <label>Mean Years of Schooling</label>
+        <input type="number" step="any" name="mean" placeholder="Example: 12.5" required>
+
+        <label>Expected Years of Schooling</label>
+        <input type="number" step="any" name="expected" placeholder="Example: 16" required>
+
+        <label>Gross National Income Per Capita</label>
+        <input type="number" step="any" name="gni" placeholder="Example: 50000" required>
+
+        <button type="submit">Predict HDI</button>
+
+    </form>
+
+    {% if prediction_text %}
+    <div class="result">
+        <h2>{{ prediction_text }}</h2>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
